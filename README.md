@@ -172,7 +172,16 @@ This needs to be done in settings.php or by using the Key module.
 
 Advanced features have not been fully tested.
 
-The tests probably do not work.
+## Tests
+
+The tests need the Testing module and a site with a working S3 File System configuration. They write to the configured bucket, in folders named `_s3fs_tests` and `_s3fs_aws_connect_tests`, and delete those folders before and after each test.
+
+- `S3fsTests` uses the bundled AWS SDK for PHP.
+- `S3fsAwsConnectTests` runs the same tests through AWS Connect. It is only listed when AWS Connect is present.
+
+```bash
+php core/scripts/run-tests.sh --url https://example.com --concurrency 2 --class S3fsTests S3fsAwsConnectTests
+```
 
 ## Issues
 

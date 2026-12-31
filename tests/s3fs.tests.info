@@ -3,3 +3,10 @@ name = S3 File System Tests
 description = Ensure that the remote file system functionality provided by S3 File System works correctly.
 group = S3 File System
 file = s3fs.test
+
+[S3fsAwsConnectTests]
+name = S3 File System Tests (AWS Connect)
+description = Ensure that the remote file system functionality provided by S3 File System works correctly through AWS Connect.
+group = S3 File System
+file = s3fs.test
+dependencies[] = aws_connect
